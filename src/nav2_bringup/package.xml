@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>nav2_bringup_foxy_minimal</name>
+  <version>0.0.1</version>
+  <description>Nav2 bringup for ROS2 Foxy (NavFn + DWB)</description>
+  <maintainer email="user@example.com">user</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>nav2_bringup</exec_depend>
+  <exec_depend>nav2_costmap_2d</exec_depend>
+  <exec_depend>nav2_controller</exec_depend>
+  <exec_depend>nav2_planner</exec_depend>
+  <exec_depend>nav2_bt_navigator</exec_depend>
+  <exec_depend>nav2_map_server</exec_depend>
+  <exec_depend>nav2_amcl</exec_depend>
+  <exec_depend>nav2_lifecycle_manager</exec_depend>
+  <export/>
+</package>

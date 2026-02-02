@@ -1,0 +1,17 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <!-- 依次执行 NavigateThroughPoses，失败则尝试一次恢复后结束 -->
+    <PipelineSequence name="sequence">
+      <NavigateThroughPoses poses="{poses}" path_updated="path_updated"/>
+      <ReactiveFallback name="recovery">
+        <SequenceStar name="recovery_sequence">
+          <GoalUpdated path_updated="path_updated"/>
+          <ClearEntireCostmap service_name="/global_costmap/clear_entirely_global_costmap"/>
+          <ClearEntireCostmap service_name="/local_costmap/clear_entirely_local_costmap"/>
+          <NavigateThroughPoses poses="{poses}" path_updated="path_updated"/>
+        </SequenceStar>
+        <Failure/>  <!-- 如果恢复失败则整棵树失败 -->
+      </ReactiveFallback>
+    </PipelineSequence>
+  </BehaviorTree>
+</root>
